@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
+import { Header } from "@/components/portfolio/Header";
+import { Hero } from "@/components/portfolio/Hero";
+import { Projects } from "@/components/portfolio/Projects";
+import { Workspace } from "@/components/portfolio/Workspace";
+import { About, Contact, Highlights, QuoteBlock } from "@/components/portfolio/Sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Piyush Mehra — B.Tech CSE (AI & ML) Portfolio" },
+      { name: "description", content: "Projects, workspace and journey of Piyush Mehra, B.Tech CSE (AI & ML) student at SOIT, RGPV Bhopal." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <Header />
+      <main>
+        <Hero />
+        <Projects />
+        <Workspace />
+        <Highlights />
+        <QuoteBlock />
+        <About />
+        <Contact />
+      </main>
+    </MotionConfig>
   );
 }
